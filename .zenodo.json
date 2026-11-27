@@ -1,0 +1,23 @@
+{
+ "title": "Does tertiary education outweigh screening uptake in the district geography of Korean breast cancer care? (analysis code)",
+ "upload_type": "software",
+ "license": "MIT",
+ "version": "1.0.0",
+ "creators": [
+  {
+   "name": "Kim, Seongdae",
+   "affiliation": "Hongik University",
+   "orcid": "0000-0002-1525-0091"
+  }
+ ],
+ "keywords": [
+  "breast cancer",
+  "fertility",
+  "education",
+  "spatiotemporal",
+  "BYM2",
+  "INLA",
+  "Korea"
+ ],
+ "description": "Analysis code (code only) for a district-level spatiotemporal study of women treated for breast cancer in Korea, 2011-2024."
+}

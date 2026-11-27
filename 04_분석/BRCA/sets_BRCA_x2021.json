@@ -1,0 +1,279 @@
+{
+ "tag": "BRCA",
+ "outcome_column": "ext__brca_cases",
+ "outcome_label_en": "Women treated for breast cancer (ICD-10 C50), NHIS regional health care utilisation statistics, annual, 2011-2024",
+ "disease_en": "Breast cancer (treated women)",
+ "disease_ko": "BRCA",
+ "pathway": "reproductive / female socioeconomic / detection and access / lifestyle (walking as one factor among several)",
+ "offset": "ext__brca_female_pop",
+ "exclude_years": [
+  2020,
+  2021
+ ],
+ "forced": [
+  "ext__urban_population_share",
+  "ext__physicians_per_1000",
+  "ext__sex_ratio",
+  "ext__fiscal_independence",
+  "ext__pop80_share"
+ ],
+ "negative_controls": [
+  "ext__hit_and_run_rate",
+  "ext__traffic_culture_index",
+  "ext__fires_per_10000"
+ ],
+ "offset_E_column": "E_std",
+ "offset_E_file": "BRCA_Estd.csv",
+ "offset_E_label": "age-standardised expected treated women (indirect standardisation to national annual rates; reference dataset E)",
+ "graph": "593-edge contact graph (ST_GRAPH)",
+ "population_override": [
+  {
+   "year": 2023,
+   "fbd_region": "경상남도창원시",
+   "population": 1009038,
+   "source": "KOSIS 2023 resident registration total, integrated Changwon city (corrected 2023 population)"
+  }
+ ],
+ "sensitivity_only_extra": [
+  "ext__mean_age_first_marriage_wife",
+  "ext__fertility_rate_35_39",
+  "ext__single_person_household_share",
+  "ext__screening_uptake",
+  "ext__high_risk_drinking",
+  "ext__smoking_rate",
+  "ext__moderate_pa_rate"
+ ],
+ "version": "x2021",
+ "fixed_on": "fixed before model fitting",
+ "sets": {
+  "S1_narrative_full": [
+   "ext__total_fertility_rate",
+   "ext__mean_maternal_age",
+   "ext__female_employment_rate",
+   "ext__tertiary_educated_share",
+   "ext__basic_livelihood_rate",
+   "ext__cancer_screen_rate",
+   "ext__general_hospitals_per_100k",
+   "ext__obesity_rate",
+   "ext__monthly_drinking_rate",
+   "ext__walking_rate"
+  ],
+  "S2_core": [
+   "ext__total_fertility_rate",
+   "ext__mean_maternal_age",
+   "ext__tertiary_educated_share",
+   "ext__cancer_screen_rate",
+   "ext__obesity_rate",
+   "ext__monthly_drinking_rate"
+  ],
+  "S3_reproductive": [
+   "ext__total_fertility_rate",
+   "ext__mean_maternal_age"
+  ],
+  "S4_socioeconomic": [
+   "ext__female_employment_rate",
+   "ext__tertiary_educated_share",
+   "ext__basic_livelihood_rate"
+  ],
+  "S5_detection_access": [
+   "ext__cancer_screen_rate",
+   "ext__general_hospitals_per_100k"
+  ],
+  "S6_lifestyle": [
+   "ext__obesity_rate",
+   "ext__monthly_drinking_rate",
+   "ext__walking_rate"
+  ]
+ },
+ "transform": {
+  "ext__basic_livelihood_rate": "none",
+  "ext__cancer_screen_rate": "none",
+  "ext__female_employment_rate": "none",
+  "ext__fertility_rate_35_39": "none",
+  "ext__fires_per_10000": "none",
+  "ext__fiscal_independence": "none",
+  "ext__general_hospitals_per_100k": "none",
+  "ext__high_risk_drinking": "none",
+  "ext__hit_and_run_rate": "none",
+  "ext__mean_age_first_marriage_wife": "none",
+  "ext__mean_maternal_age": "none",
+  "ext__moderate_pa_rate": "none",
+  "ext__monthly_drinking_rate": "none",
+  "ext__obesity_rate": "none",
+  "ext__physicians_per_1000": "none",
+  "ext__pop80_share": "none",
+  "ext__public_sport_fac_per100k": "none",
+  "ext__screening_uptake": "none",
+  "ext__sex_ratio": "none",
+  "ext__single_person_household_share": "none",
+  "ext__smoking_rate": "none",
+  "ext__tertiary_educated_share": "none",
+  "ext__total_fertility_rate": "none",
+  "ext__traffic_culture_index": "none",
+  "ext__urban_population_share": "none",
+  "ext__village_sport_fac_per100k": "none",
+  "ext__walking_rate": "none"
+ },
+ "expected_direction": {
+  "ext__total_fertility_rate": "- (higher parity, earlier and more births lower lifetime breast cancer risk)",
+  "ext__mean_maternal_age": "+ (later childbearing raises risk)",
+  "ext__female_employment_rate": "+ (delayed and fewer births, income and care access)",
+  "ext__tertiary_educated_share": "+ (socioeconomic gradient in breast cancer incidence and detection)",
+  "ext__basic_livelihood_rate": "- (deprivation: lower detection and lower reproductive-pattern risk; two-sided reading fixed)",
+  "ext__cancer_screen_rate": "+ (mammography detects prevalent and early disease)",
+  "ext__general_hospitals_per_100k": "+ (diagnostic and treatment access)",
+  "ext__obesity_rate": "+ (postmenopausal adiposity)",
+  "ext__monthly_drinking_rate": "+ (alcohol is an established risk factor)",
+  "ext__walking_rate": "- (physical activity, one factor among several)"
+ },
+ "rules": {
+  "vif_action": "drop",
+  "likelihood": "lower WAIC of Poisson / negative binomial with fixed controls only",
+  "set_choice": "lowest WAIC; within 4, fewer variables",
+  "credible": "95% CrI excludes 1",
+  "vif_drop": 10,
+  "multiverse_specs": 200,
+  "main_set": "S1_narrative_full",
+  "main_model_note": "Principal model = S1_narrative_full (ten area factors + five fixed controls); sets are not changed after fitting.",
+  "years": [
+   2011,
+   2024
+  ],
+  "windows": {
+   "W1_2011-15": [
+    2011,
+    2015
+   ],
+   "W2_2016-19": [
+    2016,
+    2019
+   ],
+   "W3_2020-24": [
+    2020,
+    2024
+   ]
+  },
+  "covid_post_from": 2020,
+  "windows_note": "three pre-specified periods"
+ },
+ "note": "BRCA = women treated for breast cancer (C50), female resident population denominator.",
+ "extra_columns": {
+  "ext__brca_cases": [
+   "EXT_canonical_pool_BRCA.csv",
+   "brca_cases"
+  ],
+  "ext__brca_female_pop": [
+   "EXT_canonical_pool_BRCA.csv",
+   "brca_female_pop"
+  ],
+  "ext__urban_population_share": [
+   "EXT_canonical_pool_BRCA.csv",
+   "urban_population_share"
+  ],
+  "ext__physicians_per_1000": [
+   "EXT_canonical_pool_BRCA.csv",
+   "physicians_per_1000"
+  ],
+  "ext__sex_ratio": [
+   "EXT_canonical_pool_BRCA.csv",
+   "sex_ratio"
+  ],
+  "ext__fiscal_independence": [
+   "EXT_canonical_pool_BRCA.csv",
+   "fiscal_independence"
+  ],
+  "ext__pop80_share": [
+   "EXT_canonical_pool_BRCA.csv",
+   "pop80_share"
+  ],
+  "ext__hit_and_run_rate": [
+   "EXT_canonical_pool_BRCA.csv",
+   "hit_and_run_rate"
+  ],
+  "ext__traffic_culture_index": [
+   "EXT_canonical_pool_BRCA.csv",
+   "traffic_culture_index"
+  ],
+  "ext__fires_per_10000": [
+   "EXT_canonical_pool_BRCA.csv",
+   "fires_per_10000"
+  ],
+  "ext__basic_livelihood_rate": [
+   "EXT_canonical_pool_BRCA.csv",
+   "basic_livelihood_rate"
+  ],
+  "ext__cancer_screen_rate": [
+   "EXT_canonical_pool_BRCA.csv",
+   "cancer_screen_rate"
+  ],
+  "ext__female_employment_rate": [
+   "EXT_canonical_pool_BRCA.csv",
+   "female_employment_rate"
+  ],
+  "ext__fertility_rate_35_39": [
+   "EXT_canonical_pool_BRCA.csv",
+   "fertility_rate_35_39"
+  ],
+  "ext__general_hospitals_per_100k": [
+   "EXT_canonical_pool_BRCA.csv",
+   "general_hospitals_per_100k"
+  ],
+  "ext__high_risk_drinking": [
+   "EXT_canonical_pool_BRCA.csv",
+   "high_risk_drinking"
+  ],
+  "ext__mean_age_first_marriage_wife": [
+   "EXT_canonical_pool_BRCA.csv",
+   "mean_age_first_marriage_wife"
+  ],
+  "ext__mean_maternal_age": [
+   "EXT_canonical_pool_BRCA.csv",
+   "mean_maternal_age"
+  ],
+  "ext__moderate_pa_rate": [
+   "EXT_canonical_pool_BRCA.csv",
+   "moderate_pa_rate"
+  ],
+  "ext__monthly_drinking_rate": [
+   "EXT_canonical_pool_BRCA.csv",
+   "monthly_drinking_rate"
+  ],
+  "ext__obesity_rate": [
+   "EXT_canonical_pool_BRCA.csv",
+   "obesity_rate"
+  ],
+  "ext__public_sport_fac_per100k": [
+   "EXT_canonical_pool_BRCA.csv",
+   "public_sport_fac_per100k"
+  ],
+  "ext__screening_uptake": [
+   "EXT_canonical_pool_BRCA.csv",
+   "screening_uptake"
+  ],
+  "ext__single_person_household_share": [
+   "EXT_canonical_pool_BRCA.csv",
+   "single_person_household_share"
+  ],
+  "ext__smoking_rate": [
+   "EXT_canonical_pool_BRCA.csv",
+   "smoking_rate"
+  ],
+  "ext__tertiary_educated_share": [
+   "EXT_canonical_pool_BRCA.csv",
+   "tertiary_educated_share"
+  ],
+  "ext__total_fertility_rate": [
+   "EXT_canonical_pool_BRCA.csv",
+   "total_fertility_rate"
+  ],
+  "ext__village_sport_fac_per100k": [
+   "EXT_canonical_pool_BRCA.csv",
+   "village_sport_fac_per100k"
+  ],
+  "ext__walking_rate": [
+   "EXT_canonical_pool_BRCA.csv",
+   "walking_rate"
+  ]
+ },
+ "sens_note": "2020-2021 excluded"
+}
